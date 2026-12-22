@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d3a3f">
+<link rel="apple-touch-icon" href="icons/icono-180.png">
+<title>Creador de mandalas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23ff7a5c'%3E%3Cellipse id='a' cy='-7' rx='3' ry='5'/%3E%3Cuse href='%23a' transform='rotate(60)'/%3E%3Cuse href='%23a' transform='rotate(120)'/%3E%3Cuse href='%23a' transform='rotate(180)'/%3E%3Cuse href='%23a' transform='rotate(240)'/%3E%3Cuse href='%23a' transform='rotate(300)'/%3E%3C/g%3E%3Ccircle r='3' fill='%23ffc94d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Mandalas</h1>
+    <div class="titulo">
+      <input id="nombre" type="text" maxlength="60" placeholder="Ponle nombre" aria-label="Nombre del mandala" autocomplete="off">
+      <span id="estado"></span>
+    </div>
+    <div class="acciones">
+      <button id="deshacer" type="button" title="Ctrl + Z" aria-label="Deshacer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a5.5 5.5 0 0 1 0 11h-3"/></svg><span>Deshacer</span></button>
+      <button id="rehacer" type="button" title="Ctrl + Y" aria-label="Rehacer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 5 5-5 5M20 10H10a5.5 5.5 0 0 0 0 11h3"/></svg><span>Rehacer</span></button>
+      <button id="nuevo" type="button">Borrar todo</button>
+      <button id="misMandalas" type="button">Mis mandalas</button>
+      <button id="guardar" type="button" title="Ctrl + S">Guardar</button>
+      <button id="imprimir" type="button" class="principal">Imprimir</button>
+    </div>
+  </header>
+
+  <form class="panel" onsubmit="return false">
+    <div class="herramientas">
+    <button id="azar" type="button">Al azar</button>
+
+    <fieldset>
+      <legend>Dibujar</legend>
+      <div class="rejilla">
+        <button type="button" data-tool="pen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18C6 4 11 4 12 12s5 8 9-6"/></svg><span>Trazo</span></button>
+        <button type="button" data-tool="line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4"/></svg><span>Recta</span></button>
+        <button type="button" data-tool="erase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 9-10 7 6-8 9H8zM9 10l7 6"/></svg><span>Quitar</span></button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Formas en círculo</legend>
+      <div class="rejilla" id="formas">
+        <button type="button" data-tool="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/></svg><span>Aro</span></button>
+        <button type="button" data-tool="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="5.5"/></svg><span>Centro</span></button>
+      </div>
+    </fieldset>
+
+    </div>
+
+    <div class="opciones">
+    <p id="ayuda" aria-live="polite"></p>
+
+    <div id="opcionesVuelta" class="opcion">
+      <span class="etiqueta">Formas por porción</span>
+      <div class="tramos">
+        <label><input type="radio" name="vuelta" value="1" checked><span>1</span></label>
+        <label><input type="radio" name="vuelta" value="2"><span>2</span></label>
+        <label><input type="radio" name="vuelta" value="3"><span>3</span></label>
+      </div>
+    </div>
+    <div id="opcionesForma">
+      <label class="opcion"><span class="etiqueta">Anchura</span><input id="anchura" type="range" min="35" max="100" value="100"></label>
+      <label class="interruptor"><input id="doble" type="checkbox"><span>Con borde por dentro</span></label>
+    </div>
+    <div id="opcionesLinea">
+      <div class="opcion">
+        <span class="etiqueta">Lo nuevo va</span>
+        <div class="tramos">
+          <label><input type="radio" name="capa" value="encima" checked><span>Encima</span></label>
+          <label><input type="radio" name="capa" value="detras"><span>Por detrás</span></label>
+        </div>
+      </div>
+      <label class="opcion"><span class="etiqueta">Grosor de línea <output id="grosorValor"></output></span><input id="grosor" type="range" min="0.3" max="2" step="0.1" value="0.7"></label>
+      <button id="grosorTodo" type="button" class="texto">Usar este grosor en todo el dibujo</button>
+    </div>
+
+    <fieldset class="todo">
+      <legend>Todo el mandala</legend>
+      <label class="opcion"><span class="etiqueta">Porciones <output id="sectoresValor"></output></span><input id="sectores" type="range" min="3" max="24" value="8"></label>
+      <label class="interruptor"><input id="espejo" type="checkbox" checked><span>Espejo</span></label>
+      <label class="interruptor"><input id="guias" type="checkbox" checked><span>Ver guías (no se imprimen)</span></label>
+    </fieldset>
+    </div>
+  </form>
+
+  <main>
+    <div class="papel">
+      <svg id="lienzo" viewBox="-98 -98 196 196" role="img" aria-label="Papel para dibujar el mandala"></svg>
+      <p id="pista">Dibuja un trazo aquí<br>o pulsa «Al azar» para empezar con uno hecho</p>
+    </div>
+  </main>
+</div>
+
+<dialog id="galeria" aria-labelledby="galeriaTitulo">
+  <div class="cabecera"><h2 id="galeriaTitulo">Mis mandalas</h2><button type="button" data-cerrar>Cerrar</button></div>
+  <p id="galeriaVacia">Aún no has guardado ninguno. Pulsa «Guardar» y aparecerá aquí.</p>
+  <ul id="galeriaLista"></ul>
+  <div class="pie">
+    <p>Se guardan en este navegador. Si borras sus datos, se pierden: guarda en un archivo los que más te gusten.</p>
+    <button id="archivoGuardar" type="button">Guardar en un archivo</button>
+    <button id="archivoAbrir" type="button">Abrir un archivo</button>
+    <input id="archivo" type="file" accept=".mandala,.json" hidden>
+  </div>
+</dialog>
+
+<dialog id="salida" aria-labelledby="salidaTitulo">
+  <div class="cabecera"><h2 id="salidaTitulo">Imprimir para pintar</h2><button type="button" data-cerrar>Cerrar</button></div>
+  <div class="salida">
+    <img id="hoja" alt="Así quedará la hoja A4">
+    <div>
+      <button id="sacarPapel" type="button" class="principal">Imprimir ahora</button>
+      <p>Hoja A4 en vertical, en blanco y negro. Si la impresora lo pregunta, elige tamaño real (100&nbsp;%).</p>
+      <p class="etiqueta">O guárdalo para imprimirlo luego</p>
+      <button id="sacar-pdf" type="button">PDF, el mejor para una copistería</button>
+      <button id="sacar-png" type="button">PNG, una imagen normal</button>
+      <button id="sacar-svg" type="button">SVG, para programas de diseño</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="aviso" role="status"></div>
+<div id="paraImprimir" aria-hidden="true"></div>
+
+<script src="js/geometry.js"></script>
+<script src="js/shapes.js"></script>
+<script src="js/model.js"></script>
+<script src="js/random.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/export.js"></script>
+<script src="js/canvas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

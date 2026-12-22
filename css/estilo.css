@@ -1,0 +1,177 @@
+/* A round sheet of paper on a teal desk; coral, yellow and pink are the pencils. */
+:root {
+  --mesa: #12484d;
+  --mesa-honda: #0d3a3f;
+  --mesa-clara: #1d5d62;
+  --linea: #3b7a7d;
+  --texto: #effaf6;
+  --texto-suave: #b4d5d0;
+  --coral: #ff7a5c;
+  --amarillo: #ffc94d;
+  --papel: #fff;
+  --tinta: #17292b;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--mesa); color: var(--texto); accent-color: var(--amarillo);
+  font: 15px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+#app { height: 100vh; height: 100dvh; display: grid; grid-template: auto 1fr / 268px 1fr; }
+
+header {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap;
+  padding: 8px 20px; background: var(--mesa-honda);
+}
+h1 { margin: 0; font: 400 38px/1 Gabriola, "Segoe Print", cursive; color: var(--amarillo); height: 34px; }
+.titulo { flex: 1 1 220px; display: flex; align-items: center; gap: 10px; }
+#nombre {
+  width: min(280px, 100%); padding: 7px 10px; font: inherit; font-weight: 600; color: var(--texto);
+  background: none; border: 1px solid transparent; border-radius: 8px;
+}
+#nombre::placeholder { color: var(--texto-suave); font-weight: 400; }
+#nombre:hover, #nombre:focus { border-color: var(--linea); background: var(--mesa); }
+#estado { color: var(--texto-suave); font-size: 13px; white-space: nowrap; }
+.acciones svg { display: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.acciones { display: flex; flex-wrap: wrap; gap: 6px; }
+
+button {
+  font: inherit; color: var(--texto); background: var(--mesa-clara); border: 0; border-radius: 9px;
+  padding: 8px 14px; min-height: 38px; cursor: pointer;
+}
+button:hover { background: #2a6f73; }
+button:disabled { opacity: .4; cursor: default; background: var(--mesa-clara); }
+button.principal { background: var(--coral); color: #2b0d05; font-weight: 650; }
+button.principal:hover { background: #ff917a; }
+button.texto { background: none; padding: 4px 0; min-height: 0; color: var(--texto-suave); text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
+button.texto:hover { color: var(--texto); }
+:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+
+.panel { overflow-y: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 14px; scrollbar-width: thin; scrollbar-color: var(--linea) transparent; }
+#azar { background: var(--amarillo); color: #3a2700; font-weight: 650; min-height: 46px; font-size: 16px; flex: none; }
+#azar:hover { background: #ffd97f; }
+.herramientas, .opciones { display: contents; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 7px; font-weight: 650; }
+.rejilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.rejilla button { padding: 6px 0 5px; display: grid; justify-items: center; gap: 2px; font-size: 11.5px; line-height: 1.2; background: none; }
+.rejilla button:hover { background: var(--mesa-clara); }
+.rejilla svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.rejilla .lleno { fill: currentColor; }
+.rejilla [aria-pressed=true], .rejilla [aria-pressed=true]:hover { background: var(--papel); color: var(--tinta); }
+#ayuda { margin: 0; color: var(--texto-suave); font-size: 13.5px; min-height: 3.9em; }
+.opcion { display: block; }
+.etiqueta { display: flex; justify-content: space-between; margin-bottom: 4px; }
+output { font-weight: 650; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; margin: 0; height: 24px; }
+#opcionesLinea, #opcionesForma, .todo { display: grid; gap: 10px; }
+.todo { border-top: 1px solid var(--linea); padding-top: 14px; }
+.todo legend { float: left; margin: 0; }
+.interruptor { display: flex; align-items: center; gap: 9px; min-height: 26px; }
+.interruptor input { width: 18px; height: 18px; margin: 0; flex: none; }
+.tramos { display: flex; background: var(--mesa-honda); border-radius: 9px; padding: 3px; }
+.tramos label { flex: 1; position: relative; }
+.tramos input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.tramos span { display: block; text-align: center; padding: 5px; border-radius: 7px; }
+.tramos input:checked + span { background: var(--papel); color: var(--tinta); font-weight: 600; }
+.tramos input:focus-visible + span { outline: 3px solid var(--amarillo); }
+
+main { display: grid; place-items: center; min-width: 0; min-height: 0; padding: 18px; container-type: size; }
+.papel { position: relative; width: min(100cqw, 100cqh); aspect-ratio: 1; border-radius: 50%; background: var(--papel); box-shadow: 0 2px 3px #0004, 0 18px 50px #0005; }
+#lienzo { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: crosshair; stroke-linecap: round; stroke-linejoin: round; }
+#lienzo[data-tool=erase] { cursor: pointer; }
+.layer-back, .layer-art, .layer-front { stroke: #000; }
+.layer-back, .layer-front, .layer-guides, .layer-marks { pointer-events: none; }
+.layer-front path, .layer-back path { stroke: #d9431f; }
+.layer-front path[fill=black], .layer-back path[fill=black] { fill: #d9431f; }
+.layer-guides path { fill: none; stroke: #1d8f95; stroke-width: .25; opacity: .38; }
+.sin-guias .layer-guides { display: none; }
+.layer-marks circle { fill: #ffc94d99; stroke: #d9431f; stroke-width: .5; }
+.doomed path { stroke: #d9431f; }
+.doomed path[fill=white] { fill: #ffe0d8; }
+#pista { position: absolute; inset: 62% 15% auto; margin: 0; text-align: center; color: #3f6265; font-size: 17px; pointer-events: none; }
+
+dialog { width: min(820px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 22px 26px 26px; border: 0; border-radius: 18px; background: var(--mesa); color: var(--texto); box-shadow: 0 20px 80px #0008; }
+dialog::backdrop { background: #06262acc; }
+.cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+h2 { margin: 0; font-size: 22px; font-weight: 650; }
+#galeriaLista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 18px; }
+#galeriaLista li { text-align: center; min-width: 0; }
+.abrir { background: none; padding: 6px; width: 100%; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.abrir img { width: 100%; aspect-ratio: 1; background: var(--papel); border-radius: 50%; margin-bottom: 6px; }
+.abrir small { color: var(--texto-suave); }
+.pie { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pie p { flex: 1 1 260px; margin: 0 12px 0 0; font-size: 13.5px; color: var(--texto-suave); }
+.salida { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 28px; align-items: start; }
+.salida img { width: 100%; background: #fff; box-shadow: 0 6px 24px #0006; }
+.salida div { display: grid; gap: 9px; }
+.salida p { margin: 0 0 12px; color: var(--texto-suave); }
+.salida p.etiqueta { margin: 6px 0 0; color: var(--texto); }
+.salida button { text-align: left; }
+.salida .principal { text-align: center; min-height: 50px; font-size: 17px; }
+
+#aviso { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); width: max-content; max-width: calc(100vw - 32px); padding: 11px 20px; border-radius: 12px; background: var(--tinta); color: #fff; opacity: 0; pointer-events: none; transition: .2s; }
+#aviso.visible { opacity: 1; transform: translate(-50%, 0); }
+#paraImprimir { display: none; }
+
+/* Phone upright: paper on top, tools in a strip you slide sideways, options below. */
+@media (max-width: 600px) {
+  #app { grid-template: auto min(100vw, 100dvh - 290px) minmax(0, 1fr) / minmax(0, 1fr); }
+  header { display: grid; grid-template-columns: 1.15fr 1.4fr 1fr 1fr; gap: 6px; padding: 8px 10px; }
+  h1 { display: none; }
+  .titulo { grid-column: 1 / 3; min-width: 0; }
+  .acciones { display: contents; }
+  .acciones button { padding: 4px; min-height: 42px; font-size: 14px; }
+  .acciones svg { display: block; margin: auto; }
+  #deshacer span, #rehacer span { display: none; }
+  #nombre { font-size: 16px; border-color: var(--linea); min-width: 0; }
+  #estado { font-size: 12px; }
+  main { padding: 8px; }
+  #aviso { top: 112px; bottom: auto; }
+  .panel { order: 1; overflow: hidden; padding: 0; gap: 0; }
+  .herramientas { display: flex; flex: none; gap: 4px; overflow-x: auto; padding: 6px 10px; background: var(--mesa-honda); scrollbar-width: none; }
+  .herramientas fieldset, .herramientas .rejilla { display: contents; }
+  .herramientas legend { display: none; }
+  .herramientas .rejilla button { flex: 0 0 60px; min-height: 54px; }
+  #azar { padding: 0 16px; min-height: 54px; }
+  .opciones { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; padding: 10px 16px calc(16px + env(safe-area-inset-bottom)); }
+  .opciones > * { flex: none; }
+  #ayuda { min-height: 0; }
+  .opciones .opcion { display: grid; grid-template-columns: 132px 1fr; gap: 12px; align-items: center; }
+  .opciones .etiqueta { margin: 0; }
+  input[type=range] { height: 34px; }
+  .interruptor { min-height: 36px; }
+  .tramos span { padding: 8px 5px; }
+  button.texto { min-height: 36px; }
+  #pista { font-size: 14px; }
+  dialog { padding: 16px; }
+  .salida { grid-template-columns: 1fr; gap: 14px; }
+  .salida img { max-width: 130px; justify-self: center; }
+  .salida button { min-height: 46px; }
+  #galeriaLista { grid-template-columns: 1fr 1fr; }
+}
+/* Phone on its side */
+@media (max-height: 520px) and (min-width: 601px) {
+  #app { grid-template-columns: 236px 1fr; }
+  header { padding: 5px 12px; gap: 6px; flex-wrap: nowrap; }
+  h1 { display: none; }
+  .titulo { flex-basis: 90px; min-width: 0; }
+  #nombre { font-size: 16px; min-width: 0; }
+  .acciones { flex-wrap: nowrap; }
+  .acciones button { padding: 4px 9px; font-size: 14px; white-space: nowrap; }
+  .acciones svg { display: block; }
+  #deshacer span, #rehacer span { display: none; }
+  .panel { padding: 10px 12px 20px; }
+  main { padding: 6px; }
+  #ayuda { min-height: 0; }
+  .salida { grid-template-columns: 150px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { #aviso { transition: none; } }
+
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  body { background: #fff; }
+  #app, dialog, #aviso { display: none !important; }
+  #paraImprimir { display: block; }
+  #paraImprimir svg { display: block; width: 210mm; height: 296.5mm; }
+}
